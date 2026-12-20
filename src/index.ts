@@ -1,7 +1,8 @@
+import fs from "fs"
+
 import * as core from "@actions/core"
 import * as github from "@actions/github"
 import { findPackages } from "find-packages"
-import fs from "fs"
 
 import { getChangelogEntry, getOptionalInput, setupOctokit } from "./utils"
 
@@ -84,7 +85,7 @@ export async function main() {
   } catch (error) {
     core.error(error as string)
     core.setFailed("Failed create release.")
-    return 
+    return
   }
 
   core.setOutput("tag", tagName)
