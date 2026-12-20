@@ -76,7 +76,12 @@ export const setupOctokit = (githubToken: string) => {
   return new (GitHub.plugin(throttling))(
     getOctokitOptions(githubToken, {
       throttle: {
-        onRateLimit: (retryAfter, options: any, octokit, retryCount) => {
+        onRateLimit: (
+          retryAfter: number,
+          options: any,
+          _octokit: unknown,
+          retryCount: number,
+        ) => {
           core.warning(
             `Request quota exhausted for request ${options.method} ${options.url}`,
           )
@@ -87,10 +92,10 @@ export const setupOctokit = (githubToken: string) => {
           }
         },
         onSecondaryRateLimit: (
-          retryAfter,
+          retryAfter: number,
           options: any,
-          octokit,
-          retryCount,
+          _octokit: unknown,
+          retryCount: number,
         ) => {
           core.warning(
             `SecondaryRateLimit detected for request ${options.method} ${options.url}`,
